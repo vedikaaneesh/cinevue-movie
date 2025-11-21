@@ -1,0 +1,34 @@
+{# templates/base.html.twig #}
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}CineVue{% endblock %}</title>
+        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text></svg>">
+        {# Add your CSS stylesheet #}
+        <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+        {% block stylesheets %}{% endblock %}
+
+        {% block javascripts %}{% endblock %}
+    </head>
+    <body>
+        <div class="screen-container">
+            <header class="header">
+                <div class="logo">CineVue</div>
+                <nav class="nav-links">
+                    <a href="#" class="active">MOVIES</a>
+                    <a href="#">SHOWTIMES</a>
+                    <a href="#">THEATERS</a>
+                    <a href="#">ACCOUNT</a>
+                </nav>
+                <div class="auth-buttons">
+                    <a href="#" class="sign-in">SIGN IN</a>
+                </div>
+            </header>
+
+            <main class="main-content">
+                {% block body %}{% endblock %}
+            </main>
+        </div>
+    </body>
+</html>

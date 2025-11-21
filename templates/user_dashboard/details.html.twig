@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ movie.title }} - CineVue{% endblock %}
+
+{% block body %}
+
+<style>
+    /* ... (Existing styles remain the same) ... */
+    
+    .movie-detail-container {
+        display: flex;
+        gap: 40px;
+        padding: 40px 0;
+        max-width: 1200px;
+        margin: 0 auto;
+        color: #ddd; /* Light gray text for dark background */
+    }
+    .poster-area img {
+        width: 300px; /* Fixed poster width */
+        height: auto;
+        border-radius: 8px;
+    }
+    .info-area {
+        flex-grow: 1;
+    }
+    /* ... (More existing styles) ... */
+
+    .showtimes-section {
+        margin-top: 40px;
+        padding-top: 20px;
+        border-top: 1px solid #444;
+    }
+    .showtimes-section h3 {
+        font-size: 1.8rem;
+        margin-bottom: 15px;
+        color: #fff;
+    }
+    .showtime-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    .showtime-link {
+        display: block;
+        background-color: #2980b9; /* Blue button */
+        color: white;
+        padding: 10px 20px;
+        border-radius: 6px;
+        font-weight: bold;
+        text-decoration: none;
+        transition: background-color 0.2s;
+        border: 2px solid #2980b9;
+        font-size: 1rem;
+    }
+    .showtime-link:hover {
+        background-color: #3498db;
+    }
+    /* Style for 'No Showtimes' message */
+    .no-showtimes {
+        color: #e74c3c;
+        font-style: italic;
+    }
+</style>
+
+<div class="movie-detail-container">
+    <div class="poster-area">
+        {# Use the poster path stored in the database #}
+        {% if movie.posterPath %}
+            <img src="{{ asset('uploads/posters/' ~ movie.posterPath) }}" alt="{{ movie.title }}">
+        {% else %}
+            <img src="{{ asset('images/default_poster.jpg') }}" alt="Poster Not Found">
+        {% endif %}
+    </div>
+
+    <div class="info-area">
+        <h1 class="movie-title">{{ movie.title|upper }}</h1>
+        
+        <div class="movie-meta">
+            {# Genres #}
+            {{ movie.genre|upper }}
+            {# Duration #}
+            {% if movie.duration %}<span class="rating-box">{{ movie.duration }} min</span>{% endif %}
+        </div>
+
+        <div class="release-date">
+            Release Date: {{ movie.releaseDate|date('F d, Y') }}
+        </div>
+        
+        <p class="plot-summary">
+            {# Use the plot summary/description field #}
+            {{ movie.description }}
+        </p>
+
+        <div class="detail-section">
+            <p><strong>Director:</strong> {{ movie.director }}</p>
+        </div>
+
+        {# --- NEW SHOWTIMES SECTION --- #}
+        <div class="showtimes-section">
+            <h3>Available Showtimes</h3>
+            
+            <div class="showtime-list">
+                {# Check if the movie has any screenings linked (requires getScreenings() on Movie entity) #}
+                {% if movie.screenings is not empty %}
+                    {% for screening in movie.screenings %}
+                        {# The FIX: Pass the screening ID to the booking route #}
+                        <a 
+                            href="{{ path('app_movie_booking', {'screeningId': screening.id}) }}" 
+                            class="showtime-link"
+                        >
+                            {{ screening.date|date('M d') }} @ {{ screening.time }}
+                            ({{ screening.getTicketsAvailable }} seats left)
+                        </a>
+                    {% endfor %}
+                {% else %}
+                    <p class="no-showtimes">No showtimes currently scheduled for this movie.</p>
+                {% endif %}
+            </div>
+        </div>
+        {# --- END NEW SHOWTIMES SECTION --- #}
+    </div>
+</div>
+
+{% endblock %}

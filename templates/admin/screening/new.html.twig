@@ -1,0 +1,66 @@
+{# screenings/new.html.twig #}
+
+{% extends 'base.html.twig' %} {# Assuming you have a base layout file #}
+
+{% block title %}Add New Screening{% endblock %}
+
+{% block body %}
+    <div class="container">
+        <h2>🎬 Add New Screening</h2>
+        
+        <p>
+            You are adding a new showtime. Please fill in the date, time, and ticket details.
+        </p>
+
+        {{ form_start(form) }}
+
+            {# 
+                Renders a row for the Movie ID input.
+                If you made the movie_id field type 'hidden' in your FormType, 
+                it will render the hidden field here. 
+            #}
+            {{ form_row(form.movie_id) }} 
+
+            <div class="row">
+                {# Date Input #}
+                <div class="col-md-6">
+                    {{ form_row(form.date, {'label': 'Show Date'}) }}
+                </div>
+                
+                {# Time Input #}
+                <div class="col-md-6">
+                    {{ form_row(form.time, {'label': 'Show Time'}) }}
+                </div>
+            </div>
+
+            <div class="row">
+                {# Ticket Limit Input #}
+                <div class="col-md-6">
+                    {{ form_row(form.ticket_limit, {'label': 'Total Seats'}) }}
+                </div>
+                
+                {# Price Input #}
+                <div class="col-md-6">
+                    {{ form_row(form.price, {'label': 'Ticket Price'}) }}
+                </div>
+            </div>
+
+            {# 
+                IMPORTANT: We DO NOT need a field for 'tickets_sold' 
+                as it should be initialized to 0 in your controller or entity constructor, 
+                and not set by the user. 
+            #}
+
+            <button type="submit" class="btn btn-primary mt-3">
+                <i class="fa fa-plus"></i> Save Screening
+            </button>
+
+        {{ form_end(form) }}
+        
+        <hr>
+        
+        <a href="{{ path('app_admin_screening_index') }}" class="btn btn-secondary">
+            Back to Screenings List
+        </a>
+    </div>
+{% endblock %}

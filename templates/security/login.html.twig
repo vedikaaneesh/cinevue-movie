@@ -1,0 +1,58 @@
+{# templates/security/login.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Sign In{% endblock %}
+
+{% block body %}
+    <div class="main-content-area">
+        {# Error Handling #}
+        {% if error %}
+            <div class="flash-message error-flash centered-form">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        <div class="login-container centered-form">
+            <h2 class="form-title">SIGN IN</h2>
+            
+            <form method="post" class="auth-form">
+                {# Email Field #}
+                <div class="form-group mb-4">
+                    <input type="email" value="{{ last_username }}" name="email" id="inputEmail" class="form-control" autocomplete="email" required autofocus placeholder="Email Address">
+                </div>
+
+                {# Password Field #}
+                <div class="form-group mb-4">
+                    <input type="password" name="password" id="inputPassword" class="form-control" autocomplete="current-password" required placeholder="Password">
+                </div>
+                
+                {# Remember Me Checkbox (if you chose to implement it) #}
+                {% if csrf_token('authenticate') %}
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+                {% endif %}
+
+                {% if app.user %}
+                    {# This should ideally never show on the login page #}
+                    <div class="mb-3">
+                        You are logged in as {{ app.user.userIdentifier }}, <a href="{{ path('app_logout') }}">Logout</a>
+                    </div>
+                {% endif %}
+
+                {# The Sign In Button #}
+                <button class="btn sign-in sign-up-btn" type="submit">SIGN IN</button>
+
+            </form>
+
+            <p class="login-link">
+                Don't have an account? 
+                <a href="{{ path('app_register') }}" class="accent-link">Create an Account</a>
+            </p>
+
+            <div class="or-separator">OR CONNECT WITH:</div>
+            <div class="social-login">
+                <a href="#" class="social-icon"><i class="fab fa-google"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-apple"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+        </div>
+    </div>
+{% endblock %}

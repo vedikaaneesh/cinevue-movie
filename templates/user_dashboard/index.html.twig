@@ -1,0 +1,97 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Dashboard - CineVue{% endblock %}
+
+{% block body %}
+    <section class="now-playing-section">
+        <h2 class="section-title">NOW PLAYING</h2>
+        <div class="now-playing">
+            
+            {# ========================================================= #}
+            {# 1. Display the first 'Now Playing' movie prominently (Large Poster) #}
+            {# ========================================================= #}
+            {% set mainMovie = now_playing_movies|first %}
+            
+            {% if mainMovie %}
+            <div class="now-playing-poster">
+                {# Display poster using the stored posterPath #}
+                <img src="{{ asset('uploads/posters/' ~ mainMovie.posterPath) }}" alt="{{ mainMovie.title }}">
+                <div class="overlay">
+                    <div class="movie-title">{{ mainMovie.title|upper }}</div>
+                    <div class="movie-genre">{{ mainMovie.genre|upper }}</div>
+                    <div class="buttons">
+                        {# Correct Link 1: View Details #}
+                        <a href="{{ path('app_movie_details', {'id': mainMovie.id}) }}" class="btn details">VIEW DETAILS</a>
+                        
+                        {# Correct Link 2: The BUY TICKETS button on the homepage should link to the DETAILS page, 
+                           where the user can select a specific showtime (Screening ID). #}
+                        <a href="{{ path('app_movie_details', {'id': mainMovie.id}) }}" class="btn tickets">BUY TICKETS</a>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {# ========================================================= #}
+            {# 2. Display the rest of the 'Now Playing' movies in the grid #}
+            {# We skip the first one using the 'slice' filter #}
+            {# ========================================================= #}
+            <div class="movie-grid">
+                {% for movie in now_playing_movies|slice(1) %}
+                <div class="movie-card">
+                    {# WRAP THE CARD IN A LINK #}
+                    <a href="{{ path('app_movie_details', {'id': movie.id}) }}" style="text-decoration: none; color: inherit;">
+                        <img src="{{ asset('uploads/posters/' ~ movie.posterPath) }}" alt="{{ movie.title }}">
+                        <div class="movie-title">{{ movie.title|upper }}</div>
+                        <div class="movie-genre">{{ movie.genre|upper }}</div>
+                    </a>
+                </div>
+                {% else %}
+                <p>No movies are currently playing.</p>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <section class="coming-soon-section">
+        <h2 class="section-title">COMING SOON</h2>
+        <div class="movie-grid">
+            {# Loop through all movies fetched as 'coming_soon_movies' #}
+            {% for movie in coming_soon_movies %}
+            <div class="movie-card">
+                {# WRAP THE ENTIRE CARD CONTENT IN THE LINK TAG #}
+                <a href="{{ path('app_movie_details', {'id': movie.id}) }}" style="text-decoration: none; color: inherit;">
+                    
+                    <img src="{{ asset('uploads/posters/' ~ movie.posterPath) }}" alt="{{ movie.title }}">
+                    <div class="movie-title">{{ movie.title|upper }}</div>
+                    <div class="movie-genre">{{ movie.genre|upper }}</div>
+                    
+                </a>
+            </div>
+            {% else %}
+            <p>No movies announced for the coming soon section.</p>
+            {% endfor %}
+        </div>
+    </section>
+
+    {# Keep the featured theaters section static for now #}
+    <section class="featured-theaters">
+        <h2 class="section-title">FEATURED THEATERS</h2>
+        <div class="theater-grid">
+            <div class="theater-card">
+                <span class="theater-icon">🏛️</span>
+            </div>
+            <div class="theater-card">
+                <span class="theater-icon">🎭</span>
+            </div>
+            <div class="theater-card">
+                <span class="theater-icon">🎬</span>
+            </div>
+            <div class="theater-card">
+                <span class="theater-icon">🍿</span>
+            </div>
+            <div class="theater-card">
+                <span class="theater-icon">🌟</span>
+            </div>
+        </div>
+    </section>
+{% endblock %}

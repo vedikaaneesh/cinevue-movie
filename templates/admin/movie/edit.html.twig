@@ -1,0 +1,65 @@
+{# templates/admin/movie/edit.html.twig #}
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Edit Movie: {{ movie.title }} | CineVue Admin{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+        <h1>Edit Movie: {{ movie.title }}</h1>
+        <a href="{{ path('app_admin_movie_new') }}" style="background-color: orange; color: white; padding: 10px 15px; text-decoration: none; border-radius: 5px;">
+            + Add New Movie
+        </a>
+    </div>
+    
+    {# Display Flash Messages (e.g., success or error messages) #}
+    {% for message in app.flashes('success') %}
+        <div style="background-color: green; color: white; padding: 10px; margin-bottom: 15px; border-radius: 5px;">{{ message }}</div>
+    {% endfor %}
+    {% for message in app.flashes('error') %}
+        <div style="background-color: red; color: white; padding: 10px; margin-bottom: 15px; border-radius: 5px;">{{ message }}</div>
+    {% endfor %}
+    
+    <div style="display: flex; gap: 40px; margin-top: 30px;">
+        
+        {# LEFT COLUMN: POSTER PREVIEW #}
+        <div style="flex: 0 0 250px;">
+            <h2>Current Poster</h2>
+            {% if movie.posterPath %}
+                <img src="{{ asset('uploads/posters/' ~ movie.posterPath) }}" 
+                     alt="{{ movie.title }} Poster" 
+                     style="width: 100%; height: auto; border-radius: 5px; margin-bottom: 15px; border: 1px solid #444;">
+            {% else %}
+                <div style="width: 100%; height: 350px; background-color: #333; display: flex; align-items: center; justify-content: center; color: #aaa; border-radius: 5px; margin-bottom: 15px;">
+                    No Poster Found
+                </div>
+            {% endif %}
+        </div>
+        
+        {# RIGHT COLUMN: EDIT FORM #}
+        <div style="flex-grow: 1;">
+            {{ form_start(form) }}
+                
+                {{ form_widget(form) }}
+                
+                <div style="margin-top: 30px; display: flex; gap: 10px; align-items: center;">
+                    <button type="submit" style="background-color: #007bff; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;">
+                        Save Changes
+                    </button>
+                    
+                    {# Include the separate delete form for security #}
+                    <a href="{{ path('app_admin_movie_delete_simple', {'id': movie.id}) }}" 
+   onclick="return confirm('WARNING: Are you sure you want to delete {{ movie.title }}? This action cannot be undone.');"
+   style="background-color: #dc3545; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer; text-decoration: none;">
+    Delete Movie
+</a>
+
+                    <a href="{{ path('app_admin_movies') }}" style="color: #aaa; text-decoration: none;">
+                        Cancel
+                    </a>
+                </div>
+
+            {{ form_end(form) }}
+        </div>
+    </div>
+    
+{% endblock %}

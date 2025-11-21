@@ -1,0 +1,68 @@
+{# templates/admin_dashboard/index.html.twig #}
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Dashboard | CineVue Admin{% endblock %}
+
+{% block content %}
+    <h1>Dashboard</h1>
+    
+    <div class="metrics-grid" style="display: flex; gap: 20px; margin-bottom: 30px;">
+        {# Metric Card 1: Total Revenue #}
+        <div class="metric-card">
+            <p class="metric-card-title">TOTAL REVENUE</p>
+            <h2 class="metric-card-value">$1,200,000</h2>
+            <p class="metric-card-change" style="color: green;">+2% Increase</p>
+        </div>
+
+        {# Metric Card 2: Tickets Sold #}
+        <div class="metric-card">
+            <p class="metric-card-title">TICKETS SOLD</p>
+            <h2 class="metric-card-value">250,000</h2>
+            <p class="metric-card-change" style="color: green;">+5%</p>
+        </div>
+
+        {# Metric Card 3: Upcoming Events #}
+        <div class="metric-card">
+            <p class="metric-card-title">UPCOMING EVENTS</p>
+            <h2 class="metric-card-value">45</h2>
+            <p class="metric-card-change" style="color: green;">+3 More This Week</p>
+        </div>
+
+        {# Metric Card 4: Active Users #}
+        <div class="metric-card">
+            <p class="metric-card-title">ACTIVE USERS</p>
+            <h2 class="metric-card-value">11,500</h2>
+            <p class="metric-card-change" style="color: red;">-1% Decline</p>
+        </div>
+    </div>
+    
+    <div class="dashboard-sections" style="display: flex; gap: 20px;">
+        <div class="section revenue-trend" style="flex: 2;">
+            <h2>Revenue Trend</h2>
+            <div class="revenue-chart-placeholder" style="background-color: #333; height: 300px; padding: 15px;">
+                [Placeholder for Chart JS or other charting library]
+            </div>
+        </div>
+        
+        <div class="section selling-events" style="flex: 1;">
+            <h2>Top Selling Events</h2>
+            <div class="event-item">
+                <p>The Glactic Adventure</p>
+                <div class="progress-bar-container" style="height: 10px; background-color: #333; margin: 5px 0;">
+                    <div style="width: 85%; height: 100%; background-color: blue;"></div>
+                </div>
+                <span>85%</span>
+            </div>
+            <div class="event-item">
+                <p>Jazz Legends</p>
+                <div class="progress-bar-container" style="height: 10px; background-color: #333; margin: 5px 0;">
+                    <div style="width: 66%; height: 100%; background-color: orange;"></div>
+                </div>
+                <span>66%</span>
+            </div>
+        </div>
+    </div>
+    
+    {# You can add the "Recent Orders" section here if needed #}
+    
+{% endblock %}

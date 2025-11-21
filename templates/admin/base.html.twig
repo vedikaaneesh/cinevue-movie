@@ -1,0 +1,98 @@
+{# templates/admin/base.html.twig #}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}CineVue Admin{% endblock %}</title>
+
+    <link rel="stylesheet" href="path/to/your/admin/styles.css"> 
+    <link rel="stylesheet" href="path/to/your/fontawesome/icons.css">
+
+    <style>
+        :root {
+            --sidebar-width: 200px;
+            --main-bg: #1e1e1e;
+            --sidebar-bg: #2d2d2d;
+            --text-color: #f0f0f0;
+            --active-color: #ff5722;
+        }
+
+        body { 
+            margin: 0; 
+            font-family: sans-serif; 
+            background-color: var(--main-bg); 
+            color: var(--text-color); 
+        }
+
+        .wrapper { display: flex; min-height: 100vh; }
+        .sidebar { 
+            width: var(--sidebar-width); 
+            background-color: var(--sidebar-bg); 
+            padding-top: 20px; 
+            box-shadow: 2px 0 5px rgba(0,0,0,0.5); 
+        }
+
+        .sidebar-header { 
+            padding: 0 15px 20px 15px; 
+            font-size: 1.5em; 
+            font-weight: bold; 
+            color: var(--active-color); 
+        }
+
+        .sidebar-nav a { 
+            display: flex; 
+            align-items: center; 
+            padding: 10px 15px; 
+            text-decoration: none; 
+            color: var(--text-color); 
+            transition: background-color 0.2s; 
+        }
+
+        .sidebar-nav a:hover { background-color: rgba(255, 255, 255, 0.1); }
+        .sidebar-nav a.active { background-color: var(--active-color); color: #fff; }
+
+        .main-content { flex-grow: 1; padding: 20px; }
+        .header { display: flex; justify-content: flex-end; padding: 10px 20px; border-bottom: 1px solid #333; }
+        .header span { font-weight: bold; }
+    </style>
+</head>
+
+<body>
+    <div class="wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">CineVue</div>
+            <nav class="sidebar-nav">
+                {# Dashboard Link #}
+                <a href="{{ path('app_admin_dashboard') }}" 
+                   class="{% if app.request.attributes.get('_route') == 'app_admin_dashboard' %}active{% endif %}">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a>
+                
+                {# Movies Link #}
+                <a href="{{ path('app_admin_movies') }}" 
+                   class="{% if app.request.attributes.get('_route') starts with 'app_admin_movie' %}active{% endif %}">
+                    <i class="fas fa-film"></i> Movies
+                </a>
+                
+                {# ✅ Screenings Link (New) #}
+                <a href="{{ path('app_admin_screening_index') }}" 
+                   class="{% if app.request.attributes.get('_route') starts with 'app_admin_screening' %}active{% endif %}">
+                    <i class="fas fa-calendar-alt"></i> Screenings
+                </a>
+                
+                {# Other Placeholder Links #}
+                <a href="#"><i class="fas fa-users"></i> Users</a>
+                <a href="#"><i class="fas fa-theater-masks"></i> Theaters</a>
+                <a href="#"><i class="fas fa-cogs"></i> SYSTEM</a>
+                <a href="#"><i class="fas fa-chart-line"></i> Reports</a>
+                <a href="#"><i class="fas fa-sliders-h"></i> Settings</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <div class="header">Admin</div>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+</body>
+</html>

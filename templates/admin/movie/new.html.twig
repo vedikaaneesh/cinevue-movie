@@ -1,0 +1,26 @@
+{# templates/admin/movie/new.html.twig #}
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Add New Movie | CineVue Admin{% endblock %}
+
+{% block content %}
+    <h1>Add New Movie</h1>
+
+    {# Start the form. This renders the <form> tag with method and action. #}
+    {{ form_start(form) }}
+    
+        {# Render all fields, labels, and error messages automatically. #}
+        {# NOTE: You must ensure your MovieType class is defined and working! #}
+        {{ form_widget(form) }}
+
+        <button type="submit" style="background-color: green; color: white; padding: 10px 15px; border: none; border-radius: 5px; cursor: pointer;">
+            Save Movie
+        </button>
+        
+    {# Renders the closing </form> tag and any unrendered hidden fields. #}
+    {{ form_end(form) }}
+    
+    <a href="{{ path('app_admin_movies') }}" style="margin-top: 20px; display: inline-block; color: #aaa; text-decoration: none;">
+        ← Back to Movie List
+    </a>
+{% endblock %}

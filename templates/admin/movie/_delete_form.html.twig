@@ -1,0 +1,13 @@
+{# templates/admin/movie/_delete_form.html.twig #}
+
+<form method="post" 
+      action="/admin/movies/{{ movie.id }}"  {# <-- CHANGE THIS LINE #}
+      onsubmit="return confirm('WARNING: Are you sure you want to delete {{ movie.title }}? This action cannot be undone.');" 
+      style="display: inline-block;">
+    
+    {# You can remove the hidden CSRF token input since we disabled the check in the controller #}
+    
+    <button type="submit" ...>
+        Delete Movie
+    </button>
+</form>
